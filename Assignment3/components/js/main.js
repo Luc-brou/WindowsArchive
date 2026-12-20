@@ -46,8 +46,7 @@ createApp({
 
     async mounted() {
         // Only load games on the games page
-        if (window.location.pathname.endsWith('gamesPage.html')) {
-            this.loadingInterval = setInterval(() => {
+            if (window.location.pathname.toLowerCase().includes('gamespage')) {            this.loadingInterval = setInterval(() => {
                 const dots = (this.loadingText.length - 7 + 1) % 4;
                 this.loadingText = 'Loading' + '.'.repeat(dots);
             }, 500);
