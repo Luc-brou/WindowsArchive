@@ -133,7 +133,7 @@ createApp({
             this.error = null;
 
             try {
-                const response = await fetch('/api/games');
+                const response = await fetch('https://windows-archive.onrender.com/api/games');
 
                 if (!response.ok) {
                     throw new Error(`API request failed: ${response.status}`);
