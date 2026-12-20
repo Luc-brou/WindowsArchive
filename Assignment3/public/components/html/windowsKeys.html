@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/components/css/styles.scss">
+    <title>Keys</title>
+</head>
+<body>
+    <div id="app">
+
+        <div id="header"></div>
+        <h1>Windows Versions</h1>
+        <h3>Choose a Windows version from below to add to cart:</h3>
+
+        <p v-if="cartMessage">{{ cartMessage }}</p>
+
+        <div class="card-grid">
+
+            <!-- Windows 1.x and 2.x -->
+            <div class="card w95 square">
+                <div class="card-header">Windows 1.x–2.x</div>
+                <table>
+                    <tr>
+                        <th>Version</th>
+                        <th></th>
+                        <th>Purchase</th>
+                    </tr>
+
+                    <tr>
+                        <td>Windows 1.0<br><br>16-bit graphical operating environment featuring tiled windows, MS-DOS Executive, Control Panel, Paint, and basic mouse support.</td>
+                        <td><img src="/Windows_1.0_Icon.svg" alt="Windows 1.0 logo" height="64"></td>
+                        <td>
+                            <strong>$14.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-1', 'Windows 1.0 Physical', 14.99)">Buy Physical</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Windows 2.0<br><br>16-bit environment supporting overlapping windows, keyboard shortcuts, expanded memory configurations, and improved graphics.</td>
+                        <td><img src="/OS2.svg" alt="Windows 2.x logo" height="64"></td>
+                        <td>
+                            <strong>$14.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-2', 'Windows 2.x Physical', 14.99)">Buy Physical</button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Windows 3.0 -->
+            <div class="card w95 square">
+                <div class="card-header">Windows 3.0</div>
+                <table>
+                    <tr>
+                        <th>Version</th>
+                        <th></th>
+                        <th>Purchase</th>
+                    </tr>
+                    <tr>
+                        <td>Windows 3.0<br><br>16-bit operating environment with Protected Mode, virtual memory, VGA graphics, Program Manager, and File Manager.</td>
+                        <td><img src="/Windows3.0logo.svg" alt="Windows 3.0 logo" height="64"></td>
+                        <td>
+                            <strong>$19.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-3', 'Windows 3.0 Physical', 19.99)">Buy Physical</button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Windows 9x -->
+            <div class="card w95 square">
+                <div class="card-header">Windows 95–Me</div>
+                <table>
+                    <tr>
+                        <th>Version</th>
+                        <th></th>
+                        <th>Purchase</th>
+                    </tr>
+                    <tr>
+                        <td>Windows 95<br><br>32-bit hybrid operating system featuring Plug and Play, long filenames, FAT32 support in later OSR releases, DirectX support, and Internet Explorer compatibility.</td>
+                        <td><img src="/favicon.ico" alt="Windows 95 logo" height="64"></td>
+                        <td>
+                            <strong>$4.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-95-digital', 'Windows 95 Digital', 4.99)">Buy Digital</button><br>
+                            <strong>$11.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-95-physical', 'Windows 95 Physical', 11.99)">Buy Physical</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Windows 98<br><br>32-bit operating system featuring FAT32, USB support, AGP graphics, Internet Explorer 4 integration, and improved hardware compatibility.</td>
+                        <td><img src="/Windows98Logo.png" alt="Windows 98 logo" height="64"></td>
+                        <td>
+                            <strong>$4.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-98-digital', 'Windows 98 Digital', 4.99)">Buy Digital</button><br>
+                            <strong>$19.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-98-physical', 'Windows 98 Physical', 19.99)">Buy Physical</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Windows Me<br><br>32-bit consumer operating system featuring System Restore, Windows Media Player 7, Windows Movie Maker, and improved multimedia support.</td>
+                        <td><img src="/WindowsMELogo.png" alt="Windows Me logo" height="64"></td>
+                        <td>
+                            <strong>$4.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-me-digital', 'Windows Me Digital', 4.99)">Buy Digital</button><br>
+                            <strong>$24.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-me-physical', 'Windows Me Physical', 24.99)">Buy Physical</button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Windows 2000 and XP -->
+            <div class="card w95 square">
+                <div class="card-header">Windows 2000–XP</div>
+                <table>
+                    <tr>
+                        <th>Version</th>
+                        <th></th>
+                        <th>Purchase</th>
+                    </tr>
+                    <tr>
+                        <td>Windows 2000<br><br>NT-based operating system featuring NTFS 3.0, Active Directory support, Plug and Play, multi-user security, and improved networking capabilities.</td>
+                        <td><img src="/Windows2000Logo.png" alt="Windows 2000 logo" height="64"></td>
+                        <td>
+                            <strong>$6.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-2000-digital', 'Windows 2000 Digital', 6.99)">Buy Digital</button><br>
+                            <strong>$14.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-2000-physical', 'Windows 2000 Physical', 14.99)">Buy Physical</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Windows XP<br><br>NT-based operating system featuring the Luna interface, NTFS, DirectX 9.0 support, Remote Desktop, System Restore, and improved multimedia functionality.</td>
+                        <td><img src="/WindowsXPLogo.png" alt="Windows XP logo" height="64"></td>
+                        <td>
+                            <strong>$6.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-xp-digital', 'Windows XP Digital', 6.99)">Buy Digital</button><br>
+                            <strong>$17.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-xp-physical', 'Windows XP Physical', 17.99)">Buy Physical</button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Windows Vista and 7 -->
+            <div class="card w95 square">
+                <div class="card-header">Windows Vista–7</div>
+                <table>
+                    <tr>
+                        <th>Version</th>
+                        <th></th>
+                        <th>Purchase</th>
+                    </tr>
+                    <tr>
+                        <td>Windows Vista<br><br>NT-based operating system featuring the Aero interface, Windows Search, UAC security, DirectX 10 support, and Windows Sidebar.</td>
+                        <td><img src="/WindowsVistaLogo.png" alt="Windows Vista logo" height="64"></td>
+                        <td>
+                            <strong>$7.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-vista-digital', 'Windows Vista Digital', 7.99)">Buy Digital</button><br>
+                            <strong>$19.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-vista-physical', 'Windows Vista Physical', 19.99)">Buy Physical</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Windows 7<br><br>NT-based operating system featuring Aero enhancements, DirectX 11 support, Libraries, improved taskbar functionality, and multi-touch support.</td>
+                        <td><img src="/Windows7Logo.png" alt="Windows 7 logo" height="64"></td>
+                        <td>
+                            <strong>$9.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-7-digital', 'Windows 7 Digital', 9.99)">Buy Digital</button><br>
+                            <strong>$21.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-7-physical', 'Windows 7 Physical', 21.99)">Buy Physical</button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Windows 8 and 10 -->
+            <div class="card w95 square">
+                <div class="card-header">Windows 8–10</div>
+                <table>
+                    <tr>
+                        <th>Version</th>
+                        <th></th>
+                        <th>Purchase</th>
+                    </tr>
+                    <tr>
+                        <td>Windows 8<br><br>NT-based operating system featuring the Modern UI, Live Tiles, Windows Store, Secure Boot support, and USB 3.0 compatibility.</td>
+                        <td><img src="/Windows8Logo.png" alt="Windows 8 logo" height="64"></td>
+                        <td>
+                            <strong>$9.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-8-digital', 'Windows 8 Digital', 9.99)">Buy Digital</button><br>
+                            <strong>$24.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-8-physical', 'Windows 8 Physical', 24.99)">Buy Physical</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Windows 8.1<br><br>Updated NT-based operating system featuring improved Modern UI customization, enhanced search, SkyDrive integration, and expanded display scaling.</td>
+                        <td><img src="/Windows8Logo.png" alt="Windows 8.1 logo" height="64"></td>
+                        <td>
+                            <strong>$9.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-81-digital', 'Windows 8.1 Digital', 9.99)">Buy Digital</button><br>
+                            <strong>$24.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-81-physical', 'Windows 8.1 Physical', 24.99)">Buy Physical</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Windows 10<br><br>NT-based operating system featuring DirectX 12, virtual desktops, Microsoft Edge, Windows Hello, and the Universal Windows Platform.</td>
+                        <td><img src="/Windows10Logo.png" alt="Windows 10 logo" height="64"></td>
+                        <td>
+                            <strong>$14.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-10-digital', 'Windows 10 Digital', 14.99)">Buy Digital</button><br>
+                            <strong>$39.99 CAD</strong><br>
+                            <button class="btn btn-primary" @click="addToCart('windows-10-physical', 'Windows 10 Physical', 39.99)">Buy Physical</button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+    <button id="back-to-top" title="Back to top">↑ Back to Top</button>
+
+
+    <script type="module" src="/components/js/main.js"></script>
+</body>
+</html>

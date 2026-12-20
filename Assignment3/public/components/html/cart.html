@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Windows Archive</title>
+
+    <link rel="stylesheet" href="/components/css/styles.scss">
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main id="app">
+        <h1>Shopping Cart</h1>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Your Items</h2>
+            </div>
+
+            <div class="card-body">
+                <p v-if="cart.length === 0">Your cart is empty.</p>
+
+                <div v-for="item in cart" :key="item.id">
+                    <h3>{{ item.name }}</h3>
+                    <p>Price: ${{ item.price.toFixed(2) }}</p>
+
+                    <label>
+                        Quantity:
+                        <input
+                            type="number"
+                            v-model.number="item.quantity"
+                            min="1"
+                            @change="item.quantity = Math.max(1, parseInt(item.quantity) || 1)"
+                        >
+                    </label>
+
+                    <p>Subtotal: ${{ (item.price * item.quantity).toFixed(2) }}</p>
+
+                    <button class="btn btn-primary" @click="removeFromCart(item.id)">
+                        Remove
+                    </button>
+                </div>
+
+                <hr>
+
+                <h3>Total: ${{ cartTotal.toFixed(2) }}</h3>
+
+                <button class="btn btn-primary" @click="clearCart" :disabled="cart.length === 0">
+                    Clear Cart
+                </button>
+            </div>
+        </section>
+    </main>
+    <button id="back-to-top" title="Back to top">↑ Back to Top</button>
+
+
+    <script type="module" src="/components/js/main.js"></script>
+</body>
+</html>

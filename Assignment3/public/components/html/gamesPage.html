@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/components/css/styles.scss">
+    <title>Games</title>
+</head>
+<body>
+    <div id="app">
+
+        <div id="header"></div>
+
+        <h1>Current Most Popular Games</h1>
+        <h3>Here's what people are playing and streaming most nowadays!</h3>
+        <h4><i>Note: we do not sell games here, just Windows versions.</i></h4>
+
+        <!-- Loading and error messages -->
+        <p v-if="loading">{{ loadingText }}</p>
+        <p v-if="error">{{ error }}</p>
+
+        <!-- Game eras -->
+        <section
+            v-for="(eraGames, era) in games"
+            :key="era"
+            class="game-era"
+        >
+            <h2>{{ era }}</h2>
+
+            <div class="games-grid">
+                <div
+                    v-for="game in visibleGames(era)"
+                    :key="game.id"
+                    class="card square w95 game-card"
+                >
+                    <div class="card-header">
+                        {{ game.name }}
+                    </div>
+
+                    <img
+                        v-if="game.cover"
+                        class="game-cover"
+                        :src="'https:' + game.cover.url.replace('t_thumb', 't_cover_big')"
+                        :alt="game.name + ' cover'"
+                    >
+
+                    <div class="game-info">
+                        <p>
+                            <strong>Released:</strong>
+                            {{ formatReleaseDate(game.first_release_date) }}
+                        </p>
+
+                        <p v-if="game.genres && game.genres.length">
+                            <strong>Genres:</strong>
+                            {{ game.genres.map(genre => genre.name).join(', ') }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Separate navigation for each era -->
+            <div class="carousel-controls">
+                <button
+                    class="btn btn-primary"
+                    @click="previousPage(era)"
+                    :disabled="!currentPages[era]"
+                >
+                    Previous
+                </button>
+
+                <span>
+                    Page {{ (currentPages[era] || 0) + 1 }} /
+                    {{ Math.max(1, Math.ceil(eraGames.length / pageSize)) }}
+                </span>
+
+                <button
+                    class="btn btn-primary"
+                    @click="nextPage(era, eraGames.length)"
+                    :disabled="(currentPages[era] || 0) >= Math.ceil(eraGames.length / pageSize) - 1"
+                >
+                    Next
+                </button>
+            </div>
+        </section>
+
+    </div>
+    <button id="back-to-top" title="Back to top">↑ Back to Top</button>
+
+
+    <!-- Load main.js as a module -->
+    <script type="module" src="/components/js/main.js"></script>
+
+</body>
+</html>
