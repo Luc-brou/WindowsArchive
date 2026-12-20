@@ -1,5 +1,7 @@
+
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
+import { resolve } from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -14,6 +16,17 @@ export default defineConfig({
             '/api': {
                 target: 'http://localhost:3000',
                 changeOrigin: true
+            }
+        }
+    },
+    build: {
+        rollupOptions: {
+            input: {
+                main: resolve(process.cwd(), 'index.html'),
+                games: resolve(process.cwd(), 'components/html/gamesPage.html'),
+                cart: resolve(process.cwd(), 'components/html/cart.html'),
+                sources: resolve(process.cwd(), 'components/html/sourcesPage.html'),
+                windowsKeys: resolve(process.cwd(), 'components/html/windowsKeys.html')
             }
         }
     }
